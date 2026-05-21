@@ -1,0 +1,409 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Arteum Color Palette */
+  --cream: #ede8dc;
+  --cream-dark: #d8d0bc;
+  --black: #111010;
+  --black-soft: #1c1b19;
+  --red: #cc2200;
+  --text: #1c1b19;
+  --muted: #6b6458;
+  --border-color: rgba(28, 27, 25, 0.15);
+
+  /* Semantic Colors */
+  --primary: #111010;
+  --primary-foreground: #ede8dc;
+  --sidebar-primary: #111010;
+  --sidebar-primary-foreground: #ede8dc;
+  --chart-1: #cc2200;
+  --chart-2: #1c1b19;
+  --chart-3: #6b6458;
+  --chart-4: #d8d0bc;
+  --chart-5: #ede8dc;
+
+  --radius: 2px;
+  --background: #ede8dc;
+  --foreground: #1c1b19;
+  --card: #ffffff;
+  --card-foreground: #1c1b19;
+  --popover: #ffffff;
+  --popover-foreground: #1c1b19;
+  --secondary: #d8d0bc;
+  --secondary-foreground: #1c1b19;
+  --muted: #6b6458;
+  --muted-foreground: #6b6458;
+  --accent: #cc2200;
+  --accent-foreground: #ffffff;
+  --destructive: #cc2200;
+  --destructive-foreground: #ffffff;
+  --border: rgba(28, 27, 25, 0.15);
+  --input: #ffffff;
+  --ring: #111010;
+  --sidebar: #111010;
+  --sidebar-foreground: #ede8dc;
+  --sidebar-accent: #cc2200;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #cc2200;
+}
+
+.dark {
+  --background: #111010;
+  --foreground: #ede8dc;
+  --card: #1c1b19;
+  --card-foreground: #ede8dc;
+  --popover: #1c1b19;
+  --popover-foreground: #ede8dc;
+  --secondary: #2a2a27;
+  --secondary-foreground: #ede8dc;
+  --muted: #6b6458;
+  --muted-foreground: #9a9184;
+  --accent: #cc2200;
+  --accent-foreground: #ffffff;
+  --destructive: #cc2200;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: #2a2a27;
+  --ring: #cc2200;
+  --sidebar: #1c1b19;
+  --sidebar-foreground: #ede8dc;
+  --sidebar-accent: #cc2200;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #cc2200;
+}
+
+/* Typography System - Arteum Theme */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "DM Sans", sans-serif;
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-foreground rounded;
+  }
+
+  /* Display Fonts - Playfair Display */
+  h1,
+  h2,
+  h3,
+  .display {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    font-size: clamp(42px, 6.5vw, 74px);
+    line-height: 1.05;
+  }
+
+  h2 {
+    font-size: clamp(26px, 3.5vw, 40px);
+    line-height: 1.1;
+  }
+
+  h3 {
+    font-size: clamp(18px, 2.5vw, 28px);
+    line-height: 1.2;
+  }
+
+  /* Quote Font - EB Garamond */
+  .quote,
+  blockquote {
+    font-family: "EB Garamond", serif;
+    font-size: clamp(22px, 3vw, 34px);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  /* Body Text - DM Sans */
+  p,
+  body {
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* Small Text & Labels */
+  small,
+  .text-sm,
+  label {
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Eyebrow/Overline */
+  .eyebrow {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  /* Container utility */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Arteum-specific components */
+  .section-divider {
+    @apply w-full h-px bg-border;
+  }
+
+  .demo-badge {
+    @apply inline-block bg-accent text-accent-foreground text-xs font-bold font-sans tracking-widest px-2.5 py-1 rounded-sm;
+  }
+
+  /* Pencil sketch texture overlay */
+  .hero-texture {
+    @apply absolute inset-0 pointer-events-none;
+    background-image: repeating-linear-gradient(
+        92deg,
+        transparent,
+        transparent 2px,
+        rgba(28, 27, 25, 0.012) 2px,
+        rgba(28, 27, 25, 0.012) 3px
+      ),
+      repeating-linear-gradient(
+        175deg,
+        transparent,
+        transparent 3px,
+        rgba(28, 27, 25, 0.008) 3px,
+        rgba(28, 27, 25, 0.008) 4px
+      );
+  }
+
+  /* Floating animations */
+  @keyframes floatA {
+    0%,
+    100% {
+      transform: rotate(-1.5deg) translateY(0);
+    }
+    50% {
+      transform: rotate(-1.5deg) translateY(-8px);
+    }
+  }
+
+  @keyframes floatB {
+    0%,
+    100% {
+      transform: rotate(1.2deg) translateY(0);
+    }
+    50% {
+      transform: rotate(1.2deg) translateY(-10px);
+    }
+  }
+
+  @keyframes floatC {
+    0%,
+    100% {
+      transform: rotate(0.8deg) translateY(0);
+    }
+    50% {
+      transform: rotate(0.8deg) translateY(-6px);
+    }
+  }
+
+  @keyframes floatD {
+    0%,
+    100% {
+      transform: rotate(-0.5deg) translateY(0);
+    }
+    50% {
+      transform: rotate(-0.5deg) translateY(-9px);
+    }
+  }
+
+  @keyframes floatE {
+    0%,
+    100% {
+      transform: rotate(1deg) translateY(0);
+    }
+    50% {
+      transform: rotate(1deg) translateY(-7px);
+    }
+  }
+
+  @keyframes floatF {
+    0%,
+    100% {
+      transform: rotate(-1.2deg) translateY(0);
+    }
+    50% {
+      transform: rotate(-1.2deg) translateY(-11px);
+    }
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes cardIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .float-card {
+    @apply bg-white rounded shadow-lg;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .float-card.fc-1 {
+    animation: floatA 6s ease-in-out infinite, cardIn 0.7s ease forwards 0.4s;
+    opacity: 0;
+  }
+
+  .float-card.fc-2 {
+    animation: floatC 7s ease-in-out infinite 1s, cardIn 0.7s ease forwards 0.7s;
+    opacity: 0;
+  }
+
+  .float-card.fc-3 {
+    animation: floatB 5.5s ease-in-out infinite 0.5s,
+      cardIn 0.7s ease forwards 0.5s;
+    opacity: 0;
+  }
+
+  .float-card.fc-4 {
+    animation: floatD 6.5s ease-in-out infinite 1.5s,
+      cardIn 0.7s ease forwards 0.9s;
+    opacity: 0;
+  }
+
+  .float-card.fc-5 {
+    animation: floatE 7s ease-in-out infinite 0.8s,
+      cardIn 0.7s ease forwards 0.6s;
+    opacity: 0;
+  }
+
+  .float-card.fc-6 {
+    animation: floatF 5.8s ease-in-out infinite 0.3s,
+      cardIn 0.7s ease forwards 1s;
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
